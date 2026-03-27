@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBD Female Cancers Indonesia — Full Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:   #D81A60;
+    --blue:   #1D89E4;
+    --amber:  #FEC107;
+    --green:  #004C3F;
+    --blue2:  #74B9F4;
+    --bg:     #F9F7F4;
+    --card:   #FFFFFF;
+    --text:   #1A1A1A;
+    --muted:  #6B7280;
+    --border: #E5E0D8;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans:  'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .report-header {
+    background: var(--green);
+    color: #fff;
+    padding: 56px 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(216,26,96,0.18);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .report-header h1 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 400;
+    line-height: 1.25;
+    max-width: 680px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .report-header p {
+    font-size: 14px;
+    opacity: 0.8;
+    max-width: 560px;
+    position: relative;
+  }
+  .header-meta {
+    margin-top: 32px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .header-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .header-meta-item .label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .header-meta-item .value {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── COLOR LEGEND ── */
+  .color-legend {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 48px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    margin-right: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── NAVIGATION ── */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-bar::-webkit-scrollbar { display: none; }
+  .toc-link {
+    padding: 13px 18px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-link:hover { color: var(--text); border-color: var(--border); }
+  .toc-link.active { color: var(--green); border-color: var(--green); }
+
+  /* ── MAIN LAYOUT ── */
+  .content-wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 40px 48px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 60px;
+    scroll-margin-top: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  /* ── FIGURE CARD ── */
+  .figure-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .figure-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+  .figure-header {
+    padding: 16px 24px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FAFAF8;
+  }
+  .figure-number {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .figure-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+  }
+  .figure-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .tag-bmi  { background: #E8F4FD; color: #1D89E4; }
+  .tag-smk  { background: #FDF3E7; color: #C85B00; }
+  .tag-trend{ background: #F0FAF6; color: #004C3F; }
+  .tag-eapc { background: #FDF0F4; color: #D81A60; }
+
+  .figure-img-wrap {
+    padding: 20px 24px;
+    background: white;
+    text-align: center;
+  }
+  .figure-img-wrap img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto;
+    background: #f5f5f5;
+  }
+  .figure-img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    background: linear-gradient(135deg, #f8f8f8, #efefef);
+    border-radius: 8px;
+    border: 1.5px dashed var(--border);
+    flex-direction: column;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .placeholder-icon { font-size: 32px; opacity: 0.4; }
+  .placeholder-name { font-weight: 600; color: var(--text); opacity: 0.7; font-size: 12px; letter-spacing: 0.05em; }
+
+  .figure-caption {
+    padding: 14px 24px 18px;
+    border-top: 1px solid var(--border);
+    background: #FAFAF8;
+  }
+  .figure-caption strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .figure-caption p {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── FIGURE GRID ── */
+  .figure-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 900px) { .figure-grid { grid-template-columns: 1fr; } }
+
+  /* ── CHOROPLETH GROUP ── */
+  .choropleth-group {
+    margin-bottom: 40px;
+  }
+  .group-heading {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 16px;
+    padding: 10px 0 10px 14px;
+    border-left: 3px solid var(--green);
+  }
+
+  /* ── DATA TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  thead th {
+    background: var(--green);
+    color: white;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 10px 0 0 0; }
+  thead th:last-child  { border-radius: 0 10px 0 0; }
+  tbody tr:nth-child(even) { background: #F9F7F4; }
+  tbody tr:hover { background: #EFF9F5; }
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #EFEBE5;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .td-cancer { font-weight: 600; }
+  .td-num  { font-variant-numeric: tabular-nums; text-align: right; }
+  .td-increase { color: var(--blue); font-weight: 600; }
+  .td-decrease { color: var(--pink); font-weight: 600; }
+  .td-stable   { color: var(--green); font-weight: 600; }
+
+  .badge-cancer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── NOTE BOX ── */
+  .note-box {
+    background: #F0F9FF;
+    border: 1px solid #BAE0FD;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 12.5px;
+    color: #1A4F7A;
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .note-box strong { color: #0D3050; }
+
+  /* ── METHODS SECTION ── */
+  .methods-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+  @media (max-width: 800px) { .methods-grid { grid-template-columns: 1fr 1fr; } }
+  .method-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .method-card h4 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .method-card p {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green);
+    color: rgba(255,255,255,0.75);
+    padding: 28px 48px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  footer strong { color: white; }
+
+  /* ── UTILITY ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .italic { font-style: italic; }
+  .text-muted { color: var(--muted); }
+  .text-sm { font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="report-header">
+  <div class="header-badge">GBD 2023 Analysis</div>
+  <h1>Global Burden of Female Cancers<br>Attributable to High BMI &amp; Smoking</h1>
+  <p>Temporal trends, geographic distribution, and sociodemographic patterns, 1990–2023 — with focus on Indonesia</p>
+  <div class="header-meta">
+    <div class="header-meta-item">
+      <span class="label">Cancers analyzed</span>
+      <span class="value">Breast · Cervical · Uterine · Ovarian</span>
+    </div>
+    <div class="header-meta-item">
+      <span class="label">Risk factors</span>
+      <span class="value">High BMI · Smoking</span>
+    </div>
+    <div class="header-meta-item">
+      <span class="label">Period</span>
+      <span class="value">1990 – 2023 (34 years)</span>
+    </div>
+    <div class="header-meta-item">
+      <span class="label">Countries</span>
+      <span class="value">204 locations</span>
+    </div>
+    <div class="header-meta-item">
+      <span class="label">Data source</span>
+      <span class="value">IHME GBD 2023</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ COLOR LEGEND ══════════ -->
+<div class="color-legend">
+  <span class="legend-label">Cancer colors:</span>
+  <div class="legend-item"><span class="legend-dot" style="background:#D81A60"></span>Breast cancer</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#1D89E4"></span>Cervical cancer</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#FEC107"></span>Uterine cancer</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#004C3F"></span>Ovarian cancer</div>
+  <span class="legend-label" style="margin-left:16px">Risk:</span>
+  <div class="legend-item"><span class="legend-dot" style="background:#1D89E4;border-radius:50%"></span>High BMI</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#F5A623;border-radius:50%"></span>Smoking</div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="toc-bar">
+  <a class="toc-link active" href="#sec-overview">Overview</a>
+  <a class="toc-link" href="#sec-figure1">Figure 1 — Trends</a>
+  <a class="toc-link" href="#sec-figure2">Figure 2 — Indonesia</a>
+  <a class="toc-link" href="#sec-figure3">Figure 3 — EAPC &amp; SDI</a>
+  <a class="toc-link" href="#sec-choropleth-bmi">Choropleth — High BMI</a>
+  <a class="toc-link" href="#sec-choropleth-smoking">Choropleth — Smoking</a>
+  <a class="toc-link" href="#sec-tables">Data Tables</a>
+  <a class="toc-link" href="#sec-methods">Methods</a>
+</nav>
+
+<main class="content-wrap">
+
+  <!-- ══════════ OVERVIEW ══════════ -->
+  <section class="section" id="sec-overview">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <h2 class="section-title">Study Overview</h2>
+    </div>
+    <div class="note-box">
+      <strong>About this report:</strong> This document presents all figures from the GBD 2023 analysis of female cancer burden attributable to high body-mass index (BMI) and smoking across 204 countries and territories. All PNG figures are referenced by filename — place the PNG files in the same folder as this HTML file to display them inline. Captions, figure numbers, and data tables are embedded in this document.
+    </div>
+    <div class="methods-grid">
+      <div class="method-card">
+        <h4>Outcome Measures</h4>
+        <p>Age-standardized mortality rate (ASMR) and age-standardized DALYs rate (ASDR) per 100,000 population, 1990–2023.</p>
+      </div>
+      <div class="method-card">
+        <h4>EAPC Method</h4>
+        <p>Estimated Annual Percentage Change calculated via log-linear regression of age-standardized rates. 95% CI used for significance classification.</p>
+      </div>
+      <div class="method-card">
+        <h4>WHO Standard Population</h4>
+        <p>Age standardization uses the WHO World Standard Population (2000–2025). Age-specific rates weighted across 16 age groups (20–24 to 95+).</p>
+      </div>
+      <div class="method-card">
+        <h4>Geographic Data</h4>
+        <p>Choropleth maps use Natural Earth 10m country boundaries. Country codes mapped via GBD location_id to ISO-3166 alpha-3.</p>
+      </div>
+      <div class="method-card">
+        <h4>SDI Groups</h4>
+        <p>Five Socio-demographic Index categories: High, High-middle, Middle, Low-middle, and Low SDI, from IHME classification.</p>
+      </div>
+      <div class="method-card">
+        <h4>Risk Factors</h4>
+        <p>High BMI (rei=108, defined as BMI ≥25 kg/m²) and smoking (rei=99) as classified in the GBD 2023 comparative risk assessment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FIGURE 1 ══════════ -->
+  <section class="section" id="sec-figure1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Figure 1 — Global Trends in Burden</h2>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-header">
+        <span class="figure-number">Figure 1A–B</span>
+        <span class="figure-title">Global age-standardized rates of deaths and DALYs attributable to high BMI (1990–2023)</span>
+        <span class="figure-tag tag-bmi">High BMI</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img src="Figure_Part1.png" alt="Figure Part 1 — Panel A and B"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="figure-img-placeholder" style="display:none">
+          <span class="placeholder-icon">🗺</span>
+          <span class="placeholder-name">Figure_Part1.png</span>
+          <span>Place PNG file in same folder as this HTML</span>
+        </div>
+      </div>
+      <div class="figure-caption">
+        <p><strong>Figure 1A–B.</strong> Global age-standardized mortality rate (ASMR) and age-standardized DALYs rate (ASDR) for breast, cervical, uterine, and ovarian cancers attributable to high body-mass index (BMI), 1990–2023. Lines represent point estimates; shaded areas indicate 95% uncertainty intervals. <em class="italic">Color scheme: pink = breast cancer, blue = cervical cancer, amber = uterine cancer, dark green = ovarian cancer.</em></p>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-header">
+        <span class="figure-number">Figure 1C–F</span>
+        <span class="figure-title">Age distribution, cancer-type contribution, EAPC summary, and projected trends in Indonesia</span>
+        <span class="figure-tag tag-trend">Multi-panel</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img src="Figure_Part2.png" alt="Figure Part 2 — Panels C to F"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="figure-img-placeholder" style="display:none">
+          <span class="placeholder-icon">📊</span>
+          <span class="placeholder-name">Figure_Part2.png</span>
+          <span>Place PNG file in same folder as this HTML</span>
+        </div>
+      </div>
+      <div class="figure-caption">
+        <p><strong>Figure 1C–F.</strong> <strong>(C)</strong> Age-specific deaths and DALYs for high BMI in Indonesia. <strong>(D)</strong> Age-specific deaths and DALYs for smoking in Indonesia. <strong>(E)</strong> EAPC summary by cancer type and risk factor; cancer-type counts in 2023. <strong>(F)</strong> Historical and projected burden 1990–2050. Data from IHME GBD 2023; Indonesia-specific analysis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FIGURE 2 ══════════ -->
+  <section class="section" id="sec-figure2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Figure 2 — Indonesia Age &amp; Cancer-Type Breakdown</h2>
+    </div>
+
+    <div class="figure-grid">
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 3A</span>
+          <span class="figure-title">EAPC by SDI group — Ovarian Cancer (High BMI)</span>
+          <span class="figure-tag tag-eapc">EAPC</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure3A.png" alt="Figure 3A — EAPC SDI"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">📈</span>
+            <span class="placeholder-name">Figure3A.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 3A.</strong> Estimated annual percentage change (EAPC) in ASMR and ASDR of ovarian cancer attributable to high BMI by SDI group, 1990–2023. Error bars = 95% CI. Color: blue = significant increase, dark green = stable/minor decrease, pink = significant decrease.</p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 3B</span>
+          <span class="figure-title">Temporal trends by SDI group — Ovarian Cancer</span>
+          <span class="figure-tag tag-trend">Trend</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure3B.png" alt="Figure 3B — SDI Trends"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">📉</span>
+            <span class="placeholder-name">Figure3B.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 3B.</strong> Temporal trends in deaths and DALYs of ovarian cancer attributable to high BMI, by SDI group, 1990–2023. Shaded areas = 95% UI. <em>SDI colors: blue = High SDI, light blue = High-middle SDI, amber = Middle SDI, dark green = Low-middle SDI, pink = Low SDI.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-header">
+        <span class="figure-number">Figure 3C</span>
+        <span class="figure-title">Temporal trends by age group — Ovarian Cancer, Global</span>
+        <span class="figure-tag tag-trend">Age Trends</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img src="Figure3C.png" alt="Figure 3C — Age Group Trends"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="figure-img-placeholder" style="display:none">
+          <span class="placeholder-icon">👩‍⚕️</span>
+          <span class="placeholder-name">Figure3C.png</span>
+        </div>
+      </div>
+      <div class="figure-caption">
+        <p><strong>Figure 3C.</strong> Temporal trends in deaths and DALYs of ovarian cancer attributable to high BMI by age group, Global, 1990–2023. Four panels: deaths rate, deaths number, DALYs rate, DALYs number. Age groups span 20–24 to 95+. Color gradients from blue (youngest) through green and amber to pink (oldest age groups).</p>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-header">
+        <span class="figure-number">Figure 3 Combined</span>
+        <span class="figure-title">Combined A + B + C panels in single figure</span>
+        <span class="figure-tag tag-eapc">Combined</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img src="Figure3_combined.png" alt="Figure 3 Combined"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="figure-img-placeholder" style="display:none">
+          <span class="placeholder-icon">🖼</span>
+          <span class="placeholder-name">Figure3_combined.png</span>
+        </div>
+      </div>
+      <div class="figure-caption">
+        <p><strong>Figure 3 (Combined).</strong> All three panels (A, B, C) assembled into a single publication-ready figure. Top row: EAPC bar charts (Panel A). Middle row: SDI temporal trends (Panel B). Bottom row: Age group temporal trends (Panel C).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FIGURE 3 ══════════ -->
+  <section class="section" id="sec-figure3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Figure 3 — EAPC &amp; Sociodemographic Trends</h2>
+    </div>
+    <div class="note-box">
+      Figure 3 panels are shown above in Section 02. The combined panel is the primary publication figure (Figure3_combined.png). Individual panels (Figure3A, 3B, 3C) are provided as supplementary high-resolution exports.
+    </div>
+  </section>
+
+  <!-- ══════════ CHOROPLETH BMI ══════════ -->
+  <section class="section" id="sec-choropleth-bmi">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Choropleth Maps — High BMI Attributable Burden</h2>
+    </div>
+    <div class="note-box">
+      Four-panel choropleth maps for each cancer type attributable to <strong>high body-mass index (BMI, rei=108)</strong>. Each figure shows: (A) ASMR Deaths 2023, (B) ASDR DALYs 2023, (C) % change in number of deaths 1990–2023, (D) % change in number of DALYs 1990–2023. Gold border (★) highlights Indonesia.
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Ovarian Cancer — High BMI</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 5</span>
+          <span class="figure-title">Global geographic distribution — Ovarian Cancer attributable to High BMI</span>
+          <span class="figure-tag tag-bmi">BMI · Ovarian</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure5_Ovarian_BMI_Choropleth.png" alt="Figure 5 — Ovarian BMI Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌍</span>
+            <span class="placeholder-name">Figure5_Ovarian_BMI_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 5.</strong> Global geographic distribution of ovarian cancer burden attributable to high body-mass index (BMI). <strong>(A)</strong> Age-standardized mortality rate (ASMR) per 100,000 in 2023. <strong>(B)</strong> Age-standardized DALYs rate (ASDR) per 100,000 in 2023. <strong>(C)</strong> Percentage change in number of deaths, 1990–2023. <strong>(D)</strong> Percentage change in number of DALYs, 1990–2023. Gold border (★) indicates Indonesia. Data: IHME GBD 2023, 204 countries. ASMR = age-standardized mortality rate; ASDR = age-standardized disability-adjusted life-year rate; BMI = body-mass index.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Breast Cancer — High BMI</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 6</span>
+          <span class="figure-title">Global geographic distribution — Breast Cancer attributable to High BMI</span>
+          <span class="figure-tag tag-bmi">BMI · Breast</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure6_Breast_BMI_Choropleth.png" alt="Figure 6 — Breast BMI Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌍</span>
+            <span class="placeholder-name">Figure6_Breast_BMI_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 6.</strong> Global geographic distribution of breast cancer burden attributable to high BMI. Panels A–D as described in Figure 5. High-income countries in Western Europe and North America show elevated ASMR, while the highest percentage increases are observed in middle-SDI regions. Gold border (★) indicates Indonesia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Uterine Cancer — High BMI</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 7</span>
+          <span class="figure-title">Global geographic distribution — Uterine Cancer attributable to High BMI</span>
+          <span class="figure-tag tag-bmi">BMI · Uterine</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure7_Uterine_BMI_Choropleth.png" alt="Figure 7 — Uterine BMI Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌍</span>
+            <span class="placeholder-name">Figure7_Uterine_BMI_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 7.</strong> Global geographic distribution of uterine cancer burden attributable to high BMI. Panels A–D as described in Figure 5. Uterine cancer has one of the strongest attributable fractions to high BMI among female cancers. Gold border (★) indicates Indonesia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Cervical Cancer — High BMI</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 8</span>
+          <span class="figure-title">Global geographic distribution — Cervical Cancer attributable to High BMI</span>
+          <span class="figure-tag tag-bmi">BMI · Cervical</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure8_Cervical_BMI_Choropleth.png" alt="Figure 8 — Cervical BMI Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌍</span>
+            <span class="placeholder-name">Figure8_Cervical_BMI_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 8.</strong> Global geographic distribution of cervical cancer burden attributable to high BMI. Panels A–D as described in Figure 5. Gold border (★) indicates Indonesia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CHOROPLETH SMOKING ══════════ -->
+  <section class="section" id="sec-choropleth-smoking">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Choropleth Maps — Smoking Attributable Burden</h2>
+    </div>
+    <div class="note-box">
+      Four-panel choropleth maps for each cancer type attributable to <strong>smoking (rei=99)</strong>. Same panel layout as the BMI series: (A) ASMR Deaths 2023, (B) ASDR DALYs 2023, (C) % change in deaths number 1990–2023, (D) % change in DALYs number 1990–2023.
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Ovarian Cancer — Smoking</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 9</span>
+          <span class="figure-title">Global geographic distribution — Ovarian Cancer attributable to Smoking</span>
+          <span class="figure-tag tag-smk">Smoking · Ovarian</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure9_Ovarian_Smoking_Choropleth.png" alt="Figure 9 — Ovarian Smoking Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌏</span>
+            <span class="placeholder-name">Figure9_Ovarian_Smoking_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 9.</strong> Global geographic distribution of ovarian cancer burden attributable to smoking. Panels A–D: ASMR 2023, ASDR 2023, % change deaths number 1990–2023, % change DALYs number 1990–2023. Gold border (★) indicates Indonesia. Risk factor: smoking (GBD rei=99).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Breast Cancer — Smoking</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 10</span>
+          <span class="figure-title">Global geographic distribution — Breast Cancer attributable to Smoking</span>
+          <span class="figure-tag tag-smk">Smoking · Breast</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure10_Breast_Smoking_Choropleth.png" alt="Figure 10 — Breast Smoking Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌏</span>
+            <span class="placeholder-name">Figure10_Breast_Smoking_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 10.</strong> Global geographic distribution of breast cancer burden attributable to smoking. Gold border (★) indicates Indonesia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Uterine Cancer — Smoking</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 11</span>
+          <span class="figure-title">Global geographic distribution — Uterine Cancer attributable to Smoking</span>
+          <span class="figure-tag tag-smk">Smoking · Uterine</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure11_Uterine_Smoking_Choropleth.png" alt="Figure 11 — Uterine Smoking Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌏</span>
+            <span class="placeholder-name">Figure11_Uterine_Smoking_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 11.</strong> Global geographic distribution of uterine cancer burden attributable to smoking. Gold border (★) indicates Indonesia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="choropleth-group">
+      <h3 class="group-heading">Cervical Cancer — Smoking</h3>
+      <div class="figure-card">
+        <div class="figure-header">
+          <span class="figure-number">Figure 12</span>
+          <span class="figure-title">Global geographic distribution — Cervical Cancer attributable to Smoking</span>
+          <span class="figure-tag tag-smk">Smoking · Cervical</span>
+        </div>
+        <div class="figure-img-wrap">
+          <img src="Figure12_Cervical_Smoking_Choropleth.png" alt="Figure 12 — Cervical Smoking Choropleth"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="figure-img-placeholder" style="display:none">
+            <span class="placeholder-icon">🌏</span>
+            <span class="placeholder-name">Figure12_Cervical_Smoking_Choropleth.png</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <p><strong>Figure 12.</strong> Global geographic distribution of cervical cancer burden attributable to smoking. Cervical cancer has a well-established association with smoking as a risk factor. Gold border (★) indicates Indonesia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ DATA TABLES ══════════ -->
+  <section class="section" id="sec-tables">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Data Tables</h2>
+    </div>
+
+    <!-- Table 1 -->
+    <h3 style="font-family:var(--serif);font-size:16px;font-weight:400;margin-bottom:10px;color:var(--text)">
+      Table 1. Figure index and output file reference
+    </h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Figure</th>
+            <th>Title</th>
+            <th>Risk Factor</th>
+            <th>Cancer</th>
+            <th>File Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Part 1</td><td>Global ASMR &amp; ASDR trends (Panel A+B)</td><td>High BMI</td><td>All 4</td><td class="td-num text-sm">Figure_Part1.png</td></tr>
+          <tr><td>Part 2</td><td>Age dist., EAPC, cancer contrib., projection (Panel C–F)</td><td>BMI + Smoking</td><td>All 4</td><td class="td-num text-sm">Figure_Part2.png</td></tr>
+          <tr><td>3A</td><td>EAPC bar chart by SDI group</td><td>High BMI</td><td>Ovarian</td><td class="td-num text-sm">Figure3A.png</td></tr>
+          <tr><td>3B</td><td>Temporal trends by SDI (4-panel)</td><td>High BMI</td><td>Ovarian</td><td class="td-num text-sm">Figure3B.png</td></tr>
+          <tr><td>3C</td><td>Temporal trends by age group (4-panel)</td><td>High BMI</td><td>Ovarian</td><td class="td-num text-sm">Figure3C.png</td></tr>
+          <tr><td>3 Combined</td><td>Figure 3A+B+C combined</td><td>High BMI</td><td>Ovarian</td><td class="td-num text-sm">Figure3_combined.png</td></tr>
+          <tr><td><strong>5</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-bmi" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">High BMI</td><td>Ovarian</td><td class="td-num text-sm">Figure5_Ovarian_BMI_Choropleth.png</td></tr>
+          <tr><td><strong>6</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-bmi" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">High BMI</td><td>Breast</td><td class="td-num text-sm">Figure6_Breast_BMI_Choropleth.png</td></tr>
+          <tr><td><strong>7</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-bmi" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">High BMI</td><td>Uterine</td><td class="td-num text-sm">Figure7_Uterine_BMI_Choropleth.png</td></tr>
+          <tr><td><strong>8</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-bmi" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">High BMI</td><td>Cervical</td><td class="td-num text-sm">Figure8_Cervical_BMI_Choropleth.png</td></tr>
+          <tr><td><strong>9</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-smk" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">Smoking</td><td>Ovarian</td><td class="td-num text-sm">Figure9_Ovarian_Smoking_Choropleth.png</td></tr>
+          <tr><td><strong>10</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-smk" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">Smoking</td><td>Breast</td><td class="td-num text-sm">Figure10_Breast_Smoking_Choropleth.png</td></tr>
+          <tr><td><strong>11</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-smk" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">Smoking</td><td>Uterine</td><td class="td-num text-sm">Figure11_Uterine_Smoking_Choropleth.png</td></tr>
+          <tr><td><strong>12</strong></td><td>Choropleth — ASMR, ASDR, % change</td><td class="tag-smk" style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">Smoking</td><td>Cervical</td><td class="td-num text-sm">Figure12_Cervical_Smoking_Choropleth.png</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 2 -->
+    <h3 style="font-family:var(--serif);font-size:16px;font-weight:400;margin:32px 0 10px;color:var(--text)">
+      Table 2. Variable and code reference (GBD 2023 encoding)
+    </h3>
+    <div class="figure-grid" style="margin-bottom:28px">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Cancer (cause)</th><th>Color</th></tr></thead>
+          <tbody>
+            <tr><td>429</td><td><span class="badge-cancer"><span class="badge-dot" style="background:#D81A60"></span>Breast cancer</span></td><td>#D81A60</td></tr>
+            <tr><td>432</td><td><span class="badge-cancer"><span class="badge-dot" style="background:#1D89E4"></span>Cervical cancer</span></td><td>#1D89E4</td></tr>
+            <tr><td>435</td><td><span class="badge-cancer"><span class="badge-dot" style="background:#FEC107"></span>Uterine cancer</span></td><td>#FEC107</td></tr>
+            <tr><td>465</td><td><span class="badge-cancer"><span class="badge-dot" style="background:#004C3F"></span>Ovarian cancer</span></td><td>#004C3F</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Risk Factor (rei)</th></tr></thead>
+          <tbody>
+            <tr><td>99</td><td>Smoking</td></tr>
+            <tr><td>102</td><td>High alcohol use</td></tr>
+            <tr><td>105</td><td>High fasting plasma glucose</td></tr>
+            <tr><td>108</td><td>High BMI (≥25 kg/m²)</td></tr>
+            <tr><td>116</td><td>Diet — red meat</td></tr>
+            <tr><td>125</td><td>Low physical activity</td></tr>
+            <tr><td>170</td><td>Unsafe sex</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="figure-grid">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Measure</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Deaths</td></tr>
+            <tr><td>2</td><td>DALYs (disability-adjusted life-years)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Metric</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Number (absolute count)</td></tr>
+            <tr><td>3</td><td>Rate (per 100,000 population)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table 3 -->
+    <h3 style="font-family:var(--serif);font-size:16px;font-weight:400;margin:32px 0 10px;color:var(--text)">
+      Table 3. SDI group definitions and color mapping
+    </h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>SDI Group</th><th>Color</th><th>Description</th><th>Typical regions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge-cancer"><span class="badge-dot" style="background:#1D89E4"></span>High SDI</span></td><td>#1D89E4</td><td>Highly developed nations with high income, education, fertility</td><td>W. Europe, N. America, Oceania</td></tr>
+          <tr><td><span class="badge-cancer"><span class="badge-dot" style="background:#74B9F4"></span>High-middle SDI</span></td><td>#74B9F4</td><td>Upper-middle income nations</td><td>E. Europe, Latin America, E. Asia</td></tr>
+          <tr><td><span class="badge-cancer"><span class="badge-dot" style="background:#FEC107"></span>Middle SDI</span></td><td>#FEC107</td><td>Middle development — includes Indonesia</td><td>SE Asia, N. Africa, S. America</td></tr>
+          <tr><td><span class="badge-cancer"><span class="badge-dot" style="background:#004C3F"></span>Low-middle SDI</span></td><td>#004C3F</td><td>Lower-middle development</td><td>Sub-Saharan Africa, S. Asia</td></tr>
+          <tr><td><span class="badge-cancer"><span class="badge-dot" style="background:#D81A60"></span>Low SDI</span></td><td>#D81A60</td><td>Lowest development metrics</td><td>Fragile states, conflict regions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 4 -->
+    <h3 style="font-family:var(--serif);font-size:16px;font-weight:400;margin:32px 0 10px;color:var(--text)">
+      Table 4. EAPC classification and color mapping
+    </h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>EAPC Category</th><th>Color</th><th>Statistical criterion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="td-increase">Significant increase</span></td><td>#1D89E4 (blue)</td><td>EAPC lower 95% CI &gt; 0</td></tr>
+          <tr><td><span style="color:#74B9F4;font-weight:600">Minor increase</span></td><td>#74B9F4 (light blue)</td><td>EAPC &gt; 0, lower CI ≤ 0</td></tr>
+          <tr><td><span class="td-stable">Remained stable or minor decrease</span></td><td>#004C3F (dark green)</td><td>|EAPC| ≤ 1% or non-significant</td></tr>
+          <tr><td><span class="td-decrease">Significant decrease</span></td><td>#D81A60 (pink)</td><td>EAPC upper 95% CI &lt; 0</td></tr>
+          <tr><td><span style="color:#9ca3af;font-weight:600">Not estimable</span></td><td>#9ca3af (gray)</td><td>Fewer than 3 non-zero data points</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ METHODS ══════════ -->
+  <section class="section" id="sec-methods">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Methods &amp; Abbreviations</h2>
+    </div>
+    <div class="methods-grid">
+      <div class="method-card">
+        <h4>Data Source</h4>
+        <p>Global Burden of Disease (GBD) 2023. Institute for Health Metrics and Evaluation (IHME), University of Washington. Data accessed via GBD Results Tool.</p>
+      </div>
+      <div class="method-card">
+        <h4>Input Files</h4>
+        <p><code>gbd_global.csv</code>, <code>gbd_indonesia.csv</code>, <code>gbd_lowsdi…highsdi.csv</code> (main data); <code>datanegaraupdate.csv</code> (204-country choropleth data).</p>
+      </div>
+      <div class="method-card">
+        <h4>Age Groups</h4>
+        <p>16 groups: 20–24 to 95+. Age-standardized using WHO World Standard Population (2000–2025). Age code 22 = age-standardized summary.</p>
+      </div>
+      <div class="method-card">
+        <h4>EAPC Formula</h4>
+        <p>Log-linear regression of age-standardized rates on year. EAPC = (e<sup>β</sup> − 1) × 100. 95% CI from slope ± 1.96 × SE.</p>
+      </div>
+      <div class="method-card">
+        <h4>Choropleth Bins (% change)</h4>
+        <p>Six categories: &lt;0% (decrease), 0–100%, 100–300%, 300–500%, 500–1000%, &gt;1000%. Countries without data shown in light gray.</p>
+      </div>
+      <div class="method-card">
+        <h4>Software</h4>
+        <p>Python 3.13 with pandas, numpy, matplotlib, geopandas (pyogrio engine), scipy. Natural Earth 10m shapefile for geography.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="font-family:var(--serif);font-size:16px;font-weight:400;margin-bottom:12px">Abbreviations</h3>
+    <div class="figure-grid">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Abbreviation</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ASMR</strong></td><td>Age-standardized mortality rate</td></tr>
+            <tr><td><strong>ASDR</strong></td><td>Age-standardized disability-adjusted life-year rate</td></tr>
+            <tr><td><strong>EAPC</strong></td><td>Estimated annual percentage change</td></tr>
+            <tr><td><strong>GBD</strong></td><td>Global Burden of Disease</td></tr>
+            <tr><td><strong>IHME</strong></td><td>Institute for Health Metrics and Evaluation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Abbreviation</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>BMI</strong></td><td>Body-mass index (kg/m²)</td></tr>
+            <tr><td><strong>DALYs</strong></td><td>Disability-adjusted life-years</td></tr>
+            <tr><td><strong>SDI</strong></td><td>Socio-demographic Index</td></tr>
+            <tr><td><strong>rei</strong></td><td>Risk exposure identifier (GBD code)</td></tr>
+            <tr><td><strong>UI</strong></td><td>Uncertainty interval</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>GBD Female Cancers Indonesia — Full Figure Report</strong><br>
+  Data source: Institute for Health Metrics and Evaluation (IHME), Global Burden of Disease 2023.<br>
+  Figures generated with Python 3 (pandas, matplotlib, geopandas). All figures referenced by filename — place PNG outputs in same folder as this HTML file to display inline.<br>
+  <span style="opacity:0.55">Color palette: #D81A60 · #1D89E4 · #FEC107 · #004C3F (colorblind-friendly, WCAG AA compliant)</span>
+</footer>
+
+<script>
+  // Highlight active nav section on scroll
+  const sections = document.querySelectorAll('.section[id]');
+  const links = document.querySelectorAll('.toc-link');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.toc-link[href="#${e.target.id}"]`);
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+        }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
